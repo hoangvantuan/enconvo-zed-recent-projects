@@ -16,15 +16,17 @@ Keep `@release` in the source; `main` contains TypeScript. To update, use **Chec
 
 | Enconvo command | Action |
 | --- | --- |
-| **Zed: Search Recent Projects** | Select a workspace or enter keywords to filter the list. Enter `*` to reset. |
+| **Zed: Search Recent Projects** | Pick a workspace from a native macOS list. Text typed after the command filters the list first. |
 | **Open with Zed** | Open the files and folders selected in Finder. macOS may request Automation access. |
 | **Zed: Open New Window** | Start a blank Zed window. |
 
-For example, enter `box api` to find a workspace matching both terms, such as `/projects/api` on SSH host `box`. Select the result to open it.
+For example, run the command with `box api` to list only workspaces matching both terms, such as `/projects/api` on SSH host `box`. If nothing matches, the full list is shown.
 
 ## Keyboard shortcuts
 
-In **Settings → Plugins → Zed Recent Projects**, record a global shortcut for each command you want to use. No shortcuts are assigned by default.
+In **Settings → Plugins → Zed Recent Projects**, open each command and record its **Hotkey**. No shortcuts are assigned by default.
+
+Upgrading from 0.2.0: shortcuts recorded at the plugin level never fired and are not migrated. Record them again on each command.
 
 ## Compatibility
 

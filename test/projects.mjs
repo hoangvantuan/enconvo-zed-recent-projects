@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { project, filterProjects, recent, launch } from "../src/projects.ts";
+import { project, filterProjects, recent, launch, choose, choiceLabel } from "../src/projects.ts";
 
 const row = { id: 1, paths: "/one\n/two words", paths_order: "1,0" };
 test("restore multi-root order and preserve spaces", () => {
@@ -21,6 +21,25 @@ test("missing database and empty or stale selection", async () => {
   await assert.rejects(recent("/nonexistent/zed-no-db"), /lịch sử/);
   await assert.rejects(launch([]), /Finder/);
   await assert.rejects(launch(["/nonexistent/zed-no-dir"]), /tồn tại/);
+});
+test("native picker passes labels as arguments and maps the answer back", async () => {
+  const items = [project(row), project({ ...row, id: 2, paths: "/a \"quoted\" & weird" })];
+  let seen;
+  const pick = async (cmd, args) => { seen = { cmd, args }; return { stdout: `${choiceLabel(items[1], 1)}\n` }; };
+  assert.equal(await choose(items, "Pick", pick), items[1]);
+  assert.equal(seen.cmd, "/usr/bin/osascript");
+  assert.deepEqual(seen.args.slice(seen.args.indexOf("--") + 1), ["Pick", choiceLabel(items[0], 0), choiceLabel(items[1], 1)]);
+  assert.equal(await choose(items, "Pick", async () => ({ stdout: "\n" })), null);
+  assert.equal(await choose([], "Pick", pick), null);
+  await assert.rejects(choose(items, "Pick", async () => { throw new Error("x"); }), /danh sách/);
+});
+test("every command declares its own hotkey preference", async () => {
+  const { readFileSync } = await import("node:fs");
+  const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal(JSON.stringify(manifest).includes("hotkeyAction"), false);
+  for (const command of manifest.commands) {
+    assert.ok(command.preferences.some(p => p.name === "hotkey" && p.type === "hotkey"), command.name);
+  }
 });
 test("new window and Finder pass separate arguments", async (context) => {
   const { mkdtempSync, mkdirSync, rmSync } = await import("node:fs");
