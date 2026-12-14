@@ -1,0 +1,52 @@
+{
+  "$schema": "https://enconvo.com/schemas/extension.json",
+  "name": "zed-recent-projects",
+  "version": "0.1.0",
+  "title": "Zed Recent Projects",
+  "description": "Search and reopen recent Zed workspaces on macOS.",
+  "author": "Zed Recent Projects contributors",
+  "icon": "icon.png",
+  "license": "MIT",
+  "type": "module",
+  "categories": [
+    "Productivity"
+  ],
+  "commands": [
+    {
+      "name": "search",
+      "title": "Zed: Search Recent Projects",
+      "description": "Filter recent local and SSH workspaces by name, host or path.",
+      "commandType": "command",
+      "mode": "no-view"
+    },
+    {
+      "name": "open",
+      "title": "Open with Zed",
+      "description": "Open the current Finder selection in Zed.",
+      "commandType": "command",
+      "mode": "no-view"
+    },
+    {
+      "name": "new-window",
+      "title": "Zed: Open New Window",
+      "description": "Create an empty Zed window.",
+      "commandType": "command",
+      "mode": "no-view"
+    }
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.mjs",
+    "build": "enconvo plugin build",
+    "dev": "enconvo plugin build --dev",
+    "validate": "enconvo plugin validate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@enconvo/api": "0.1.174"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}
