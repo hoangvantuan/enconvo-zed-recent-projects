@@ -11,9 +11,33 @@
   "categories": [
     "Productivity"
   ],
+  "preferences": [
+    {
+      "name": "search_shortcut",
+      "type": "hotkey",
+      "title": "Search Recent Projects Shortcut",
+      "hotkeyAction": "zed-recent-projects|search",
+      "scope": "global"
+    },
+    {
+      "name": "open_shortcut",
+      "type": "hotkey",
+      "title": "Open with Zed Shortcut",
+      "hotkeyAction": "zed-recent-projects|open",
+      "scope": "global"
+    },
+    {
+      "name": "new_window_shortcut",
+      "type": "hotkey",
+      "title": "New Window Shortcut",
+      "hotkeyAction": "zed-recent-projects|new-window",
+      "scope": "global"
+    }
+  ],
   "commands": [
     {
       "name": "search",
+      "icon": "icon.png",
       "title": "Zed: Search Recent Projects",
       "description": "Filter recent local and SSH workspaces by name, host or path.",
       "commandType": "command",
@@ -21,6 +45,7 @@
     },
     {
       "name": "open",
+      "icon": "icon.png",
       "title": "Open with Zed",
       "description": "Open the current Finder selection in Zed.",
       "commandType": "command",
@@ -28,6 +53,7 @@
     },
     {
       "name": "new-window",
+      "icon": "icon.png",
       "title": "Zed: Open New Window",
       "description": "Create an empty Zed window.",
       "commandType": "command",

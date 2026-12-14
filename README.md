@@ -22,6 +22,10 @@ Look for `built extension successfully`. If the CLI reports `tsup is not install
 
 For example, enter `box api` to find a workspace matching both terms, such as `/projects/api` on SSH host `box`. Select the result to open it.
 
+## Keyboard shortcuts
+
+In **Settings → Plugins → Zed Recent Projects**, record a global shortcut for each command you want to use. No shortcuts are assigned by default.
+
 ## Compatibility
 
 The plugin reads the Zed Stable SQLite database in read-only mode and displays paths in Enconvo. Zed handles SSH connections. Preview, Dev, containers, WSL, and IPv6 hosts are not supported.
