@@ -1,21 +1,48 @@
-# Zed Recent Projects · Enconvo
+# Zed Recent Projects for Enconvo
 
-Plugin macOS cho Zed Stable. Cần Enconvo, Zed.app trong Applications và lịch sử Zed có bảng `remote_connections`. Không cần cài riêng lệnh `zed`.
+Search recent Zed workspaces by name, path, or SSH host. Reopen a project with its folders in the original order, open a Finder selection, or start a new window.
 
-## Cài từ GitHub
+## Install
 
-Đặt nội dung thư mục này ở gốc repo, gồm `package.json`, `package-lock.json`, `assets/`, `src/`, `test/` và `tsconfig.json`. Không đưa `node_modules` lên Git. Sau khi đẩy mã, thay `OWNER/REPO` bằng tên thật và chạy `enconvo plugin install OWNER/REPO`. Nếu giữ thư mục con, dùng `enconvo plugin install OWNER/REPO/zed-recent-projects`.
+Requires macOS, [Enconvo](https://enconvo.com), [Zed Stable](https://zed.dev) in `/Applications` or `~/Applications`, and Node.js with npm. The plugin uses the CLI bundled with Zed.
 
-## Dùng thử
+```sh
+npx -p @enconvo/api@0.1.174 -p tsup@8.5.1 -p typescript@5.9.3 enconvo plugin install hoangvantuan/enconvo-zed-recent-projects
+```
 
-- **Zed: Search Recent Projects**: chọn dự án hoặc nhập từ khóa rồi bấm Tiếp tục để lọc theo tên, đường dẫn hoặc máy SSH. Nhập `*` để bỏ lọc. Chỉ khi chọn một mục, plugin mới gọi Zed.
-- **Open with Zed**: chọn tệp hoặc thư mục trong Finder rồi chạy lệnh. Nếu macOS hỏi, cấp quyền Automation cho Enconvo điều khiển Finder.
-- **Zed: Open New Window**: yêu cầu Zed tạo cửa sổ trống.
+Look for `built extension successfully`. If the CLI reports `tsup is not installed`, the build failed even if the last line says `Installed`. Run the full command above so `npx` provides the build tools alongside the CLI.
 
-Plugin đọc SQLite ở chế độ chỉ đọc. Đường dẫn được hiển thị trong bộ chọn Enconvo. Zed xử lý kết nối SSH. Không hỗ trợ container, WSL, IPv6, Preview/Dev, ghim, nhãn nhánh Git hay trạng thái cửa sổ của bản Raycast.
+## Usage
 
-## Kiểm thử
+| Enconvo command | Action |
+| --- | --- |
+| **Zed: Search Recent Projects** | Select a workspace or enter keywords to filter the list. Enter `*` to reset. |
+| **Open with Zed** | Open the files and folders selected in Finder. macOS may request Automation access. |
+| **Zed: Open New Window** | Start a blank Zed window. |
 
-Trên macOS với Node 22.18+ và Zed Stable: `npm ci --include=dev`, `npm test`, `npm run typecheck`, `enconvo plugin validate --json`. Lệnh `npm run build` sẽ cài bản phát triển vào Enconvo, không cần chạy nếu muốn chỉ cài từ Git.
+For example, enter `box api` to find a workspace matching both terms, such as `/projects/api` on SSH host `box`. Select the result to open it.
 
-Tham khảo [Raycast Zed Recent Projects](https://github.com/raycast/extensions/tree/4737bdda374d8272a31a286a1f56eef14779fef2/extensions/zed-recent-projects). Viết riêng cho Enconvo.
+## Compatibility
+
+The plugin reads the Zed Stable SQLite database in read-only mode and displays paths in Enconvo. Zed handles SSH connections. Preview, Dev, containers, WSL, and IPv6 hosts are not supported.
+
+If the list is empty, open a folder in Zed first. The database must include the `remote_connections` table.
+
+## Development
+
+Use Node.js 22.18+ and Zed Stable on macOS.
+
+```sh
+git clone https://github.com/hoangvantuan/enconvo-zed-recent-projects.git
+cd enconvo-zed-recent-projects
+npm ci --include=dev
+npm test
+npm run typecheck
+npm run validate -- --json
+```
+
+`npm run build` builds and installs a development copy into the running Enconvo app.
+
+## License
+
+MIT. Inspired by [Zed Recent Projects for Raycast](https://github.com/raycast/extensions/tree/4737bdda374d8272a31a286a1f56eef14779fef2/extensions/zed-recent-projects).
