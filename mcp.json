@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zed-recent-projects": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "cwd": "./"
+    }
+  }
+}

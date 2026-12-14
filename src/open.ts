@@ -1,4 +1,4 @@
-import { EnconvoResponse, FinderUtil } from "@enconvo/api";
+import { EnconvoResponse, FinderUtil, SmartBar } from "@enconvo/api";
 import { launch } from "./projects";
 
 export default async function main() {
@@ -6,5 +6,6 @@ export default async function main() {
     throw new Error("Cho phép Enconvo điều khiển Finder trong Privacy & Security → Automation.");
   });
   await launch(paths);
-  return EnconvoResponse.text("Đã gửi lựa chọn trong Finder tới Zed.");
+  await SmartBar.close({ clearAll: true }).catch(() => {});
+  return EnconvoResponse.none();
 }
