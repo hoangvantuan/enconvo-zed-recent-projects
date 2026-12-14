@@ -4,13 +4,13 @@ Search recent Zed workspaces by name, path, or SSH host. Reopen a project with i
 
 ## Install
 
-Requires macOS, [Enconvo](https://enconvo.com), [Zed Stable](https://zed.dev) in `/Applications` or `~/Applications`, and Node.js with npm. The plugin uses the CLI bundled with Zed.
+Requires macOS, [Enconvo](https://enconvo.com) and [Zed Stable](https://zed.dev) in `/Applications` or `~/Applications`. The `release` branch is prebuilt. No npm install or local build is required.
 
 ```sh
-npx -p @enconvo/api@0.1.174 -p tsup@8.5.1 -p typescript@5.9.3 enconvo plugin install hoangvantuan/enconvo-zed-recent-projects
+enconvo plugin install hoangvantuan/enconvo-zed-recent-projects@release
 ```
 
-Look for `built extension successfully`. If the CLI reports `tsup is not installed`, the build failed even if the last line says `Installed`. Run the full command above so `npx` provides the build tools alongside the CLI.
+Keep `@release` in the source; `main` contains TypeScript. To update, use **Check for updates** on the plugin page, then **Update**, or run `enconvo plugin update zed-recent-projects`.
 
 ## Usage
 
@@ -42,10 +42,12 @@ cd enconvo-zed-recent-projects
 npm ci --include=dev
 npm test
 npm run typecheck
-npm run validate -- --json
+enconvo plugin validate --json
 ```
 
 `npm run build` builds and installs a development copy into the running Enconvo app.
+
+To publish, bump the package version on `main`. GitHub Actions tests and builds the plugin, then updates `release` only if the package changed. Run **Prebuilt plugin** manually on `main` to rebuild without a version bump.
 
 ## License
 

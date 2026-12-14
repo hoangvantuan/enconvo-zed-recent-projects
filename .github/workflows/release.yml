@@ -1,0 +1,70 @@
+name: Prebuilt plugin
+on:
+  push:
+    branches: [main]
+    paths: [package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: prebuilt-plugin
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --include=dev
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build isolated package
+        run: |
+          export HOME="$RUNNER_TEMP/plugin-home"
+          mkdir -p "$HOME"
+          npm run build
+          package="$HOME/.config/enconvo/extension/zed-recent-projects"
+          mkdir -p dist/assets
+          cp "$package"/{package.json,search.js,open.js,new-window.js} dist/
+          cp "$package/assets/icon.png" dist/assets/
+          for entry in dist/*.js; do test -s "$entry" && node --check "$entry" || exit 1; done
+          node -e "const manifest = require(\"./dist/package.json\"); for (const command of manifest.commands) require(\"node:fs\").accessSync(\"dist/\" + command.name + \".js\")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin
+          path: dist/
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin
+          path: dist
+      - name: Advance release without rewriting history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add -f dist
+          tree=$(git write-tree --prefix=dist/)
+          parent=()
+          if [[ -n "$(git ls-remote origin refs/heads/release)" ]]; then
+            git fetch --depth=1 origin refs/heads/release
+            if [[ $(git rev-parse FETCH_HEAD^{tree}) == "$tree" ]]; then exit 0; fi
+            parent=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Build from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/release"

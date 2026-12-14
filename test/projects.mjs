@@ -22,7 +22,17 @@ test("missing database and empty or stale selection", async () => {
   await assert.rejects(launch([]), /Finder/);
   await assert.rejects(launch(["/nonexistent/zed-no-dir"]), /tồn tại/);
 });
-test("new window and Finder pass separate arguments", async () => {
+test("new window and Finder pass separate arguments", async (context) => {
+  const { mkdtempSync, mkdirSync, rmSync } = await import("node:fs");
+  const home = mkdtempSync(`${process.cwd()}/.zed-test-`);
+  const previousHome = process.env.HOME;
+  context.after(() => {
+    if (previousHome === undefined) delete process.env.HOME;
+    else process.env.HOME = previousHome;
+    rmSync(home, { recursive: true });
+  });
+  process.env.HOME = home;
+  mkdirSync(`${home}/Applications/Zed.app/Contents/MacOS/cli`, { recursive: true });
   const calls = [];
   const stub = async (_, args) => calls.push(args);
   await launch([], true, stub);
