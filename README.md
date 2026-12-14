@@ -16,17 +16,17 @@ Keep `@release` in the source; `main` contains TypeScript. To update, use **Chec
 
 | Enconvo command | Action |
 | --- | --- |
-| **Zed: Search Recent Projects** | Pick a workspace from a native macOS list. Text typed after the command filters the list first. |
-| **Open with Zed** | Open the files and folders selected in Finder. macOS may request Automation access. |
-| **Zed: Open New Window** | Start a blank Zed window. |
+| **Zed: Recent Projects** | Show recent workspaces as a native list in the Smart Bar. Type to filter by name, path or SSH host. Enconvo makes this command from the plugin's MCP server. |
+| **Open with Zed** | Open the files and folders selected in Finder, with no Enconvo window. macOS may request Automation access. |
+| **Zed: Open New Window** | Start a blank Zed window, with no Enconvo window. |
 
-For example, run the command with `box api` to list only workspaces matching both terms, such as `/projects/api` on SSH host `box`. If nothing matches, the full list is shown.
+In the list, `↵` opens the workspace in Zed and closes the Smart Bar, `⌘↵` opens it in a new window, and the action panel also has **Show in Finder** and **Copy Path** (`⌘⇧C`).
 
 ## Keyboard shortcuts
 
-In **Settings → Plugins → Zed Recent Projects**, open each command and record its **Hotkey**. No shortcuts are assigned by default.
+In **Settings → Plugins → Zed Recent Projects**, open **Open with Zed** or **Zed: Open New Window** and record its **Hotkey**. For the list, record a hotkey or an alias on **Zed: Recent Projects** in its command settings. No shortcuts are assigned by default.
 
-Upgrading from 0.2.0: shortcuts recorded at the plugin level never fired and are not migrated. Record them again on each command.
+Upgrading from 0.2.x: shortcuts recorded at the plugin level never fired and are not migrated. **Zed: Search Recent Projects** is replaced by **Zed: Recent Projects**; record its shortcut again there.
 
 ## Compatibility
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://enconvo.com/schemas/extension.json",
   "name": "zed-recent-projects",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "title": "Zed Recent Projects",
   "description": "Search and reopen recent Zed workspaces on macOS.",
   "author": "Zed Recent Projects contributors",
@@ -11,29 +11,10 @@
   "categories": [
     "Productivity"
   ],
+  "sync": [
+    "mcp"
+  ],
   "commands": [
-    {
-      "name": "search",
-      "icon": "icon.png",
-      "title": "Zed: Search Recent Projects",
-      "description": "Filter recent local and SSH workspaces by name, host or path.",
-      "commandType": "command",
-      "mode": "no-view",
-      "preferences": [
-        {
-          "name": "hotkey",
-          "type": "hotkey",
-          "title": "Hotkey",
-          "description": "Global shortcut that runs this command.",
-          "required": false,
-          "default": {
-            "hotkey": "",
-            "hotkey_mode": "normal"
-          },
-          "sort": 200
-        }
-      ]
-    },
     {
       "name": "open",
       "icon": "icon.png",
@@ -54,7 +35,8 @@
           },
           "sort": 200
         }
-      ]
+      ],
+      "runInBackground": true
     },
     {
       "name": "new-window",
@@ -76,7 +58,18 @@
           },
           "sort": 200
         }
-      ]
+      ],
+      "runInBackground": true
+    },
+    {
+      "name": "close-smart-bar",
+      "icon": "icon.png",
+      "title": "Close Smart Bar",
+      "description": "Closes the Smart Bar after a project opens from the list.",
+      "commandType": "command",
+      "mode": "no-view",
+      "private": true,
+      "runInBackground": true
     }
   ],
   "scripts": {

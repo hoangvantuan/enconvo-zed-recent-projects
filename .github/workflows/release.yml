@@ -32,10 +32,13 @@ jobs:
           mkdir -p "$HOME"
           npm run build
           package="$HOME/.config/enconvo/extension/zed-recent-projects"
-          mkdir -p dist/assets
-          cp "$package"/{package.json,search.js,open.js,new-window.js} dist/
+          mkdir -p dist/assets dist/mcp
+          cp "$package"/{package.json,open.js,new-window.js,close-smart-bar.js} dist/
           cp "$package/assets/icon.png" dist/assets/
-          for entry in dist/*.js; do test -s "$entry" && node --check "$entry" || exit 1; done
+          # The build doesn't copy mcp.json; the MCP server runs from source, unbundled
+          cp mcp.json dist/
+          cp mcp/server.mjs mcp/zed.mjs dist/mcp/
+          for entry in dist/*.js dist/mcp/*.mjs; do test -s "$entry" && node --check "$entry" || exit 1; done
           node -e "const manifest = require(\"./dist/package.json\"); for (const command of manifest.commands) require(\"node:fs\").accessSync(\"dist/\" + command.name + \".js\")"
       - uses: actions/upload-artifact@v4
         with:
