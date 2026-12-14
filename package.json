@@ -1,7 +1,7 @@
 {
   "$schema": "https://enconvo.com/schemas/extension.json",
   "name": "zed-recent-projects",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Zed Recent Projects",
   "description": "Search and reopen recent Zed workspaces on macOS.",
   "author": "Zed Recent Projects contributors",
@@ -11,29 +11,6 @@
   "categories": [
     "Productivity"
   ],
-  "preferences": [
-    {
-      "name": "search_shortcut",
-      "type": "hotkey",
-      "title": "Search Recent Projects Shortcut",
-      "hotkeyAction": "zed-recent-projects|search",
-      "scope": "global"
-    },
-    {
-      "name": "open_shortcut",
-      "type": "hotkey",
-      "title": "Open with Zed Shortcut",
-      "hotkeyAction": "zed-recent-projects|open",
-      "scope": "global"
-    },
-    {
-      "name": "new_window_shortcut",
-      "type": "hotkey",
-      "title": "New Window Shortcut",
-      "hotkeyAction": "zed-recent-projects|new-window",
-      "scope": "global"
-    }
-  ],
   "commands": [
     {
       "name": "search",
@@ -41,7 +18,21 @@
       "title": "Zed: Search Recent Projects",
       "description": "Filter recent local and SSH workspaces by name, host or path.",
       "commandType": "command",
-      "mode": "no-view"
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "hotkey",
+          "type": "hotkey",
+          "title": "Hotkey",
+          "description": "Global shortcut that runs this command.",
+          "required": false,
+          "default": {
+            "hotkey": "",
+            "hotkey_mode": "normal"
+          },
+          "sort": 200
+        }
+      ]
     },
     {
       "name": "open",
@@ -49,7 +40,21 @@
       "title": "Open with Zed",
       "description": "Open the current Finder selection in Zed.",
       "commandType": "command",
-      "mode": "no-view"
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "hotkey",
+          "type": "hotkey",
+          "title": "Hotkey",
+          "description": "Global shortcut that runs this command.",
+          "required": false,
+          "default": {
+            "hotkey": "",
+            "hotkey_mode": "normal"
+          },
+          "sort": 200
+        }
+      ]
     },
     {
       "name": "new-window",
@@ -57,7 +62,21 @@
       "title": "Zed: Open New Window",
       "description": "Create an empty Zed window.",
       "commandType": "command",
-      "mode": "no-view"
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "hotkey",
+          "type": "hotkey",
+          "title": "Hotkey",
+          "description": "Global shortcut that runs this command.",
+          "required": false,
+          "default": {
+            "hotkey": "",
+            "hotkey_mode": "normal"
+          },
+          "sort": 200
+        }
+      ]
     }
   ],
   "scripts": {

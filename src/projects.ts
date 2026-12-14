@@ -67,6 +67,37 @@ export async function recent(file = db) {
   }
 }
 
+// Native macOS picker. Enconvo's UserInteraction prompt is parked on the Dynamic Island
+// when a command runs from a hotkey or the Smart Bar, so the list never appears.
+const picker = [
+  "on run argv",
+  "set promptText to item 1 of argv",
+  "set choices to rest of argv",
+  "activate",
+  'set answer to choose from list choices with title "Zed Recent Projects" with prompt promptText OK button name "Open"',
+  'if answer is false then return ""',
+  "return item 1 of answer",
+  "end run",
+];
+
+export function choiceLabel(item: Project, index: number) {
+  return `${index + 1}. ${item.label} — ${item.description}`;
+}
+
+export async function choose(items: Project[], prompt: string, execute = run) {
+  if (!items.length) return null;
+  let stdout: string;
+  try {
+    ({ stdout } = await execute("/usr/bin/osascript",
+      [...picker.flatMap(line => ["-e", line]), "--", prompt, ...items.map(choiceLabel)],
+      { timeout: 10 * 60 * 1000 }));
+  } catch {
+    throw new Error("Không mở được danh sách dự án. Hãy thử lại.");
+  }
+  const index = Number(/^(\d+)\. /.exec(String(stdout).trim())?.[1]) - 1;
+  return items[index] ?? null;
+}
+
 export async function launch(targets: string[], fresh = false, execute = run) {
   if (!targets.length && !fresh) throw new Error("Hãy chọn tệp hoặc thư mục trong Finder trước.");
   if (targets.some(path => !(path.startsWith("ssh://") || (path.startsWith("/") && existsSync(path))))) {
