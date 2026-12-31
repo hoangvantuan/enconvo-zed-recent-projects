@@ -58,9 +58,9 @@ const TOOLS = [
     run: async () => {
       const { items, skipped } = await recent();
       const list = {
-        searchBarPlaceholder: "Tìm theo tên, đường dẫn hoặc máy SSH",
+        searchBarPlaceholder: "Search by name, path or SSH host",
         items: items.map(listItem),
-        emptyView: { title: "Chưa có dự án nào", description: "Hãy mở một thư mục trong Zed Stable trước." + (skipped ? ` Bỏ qua ${skipped} workspace không hỗ trợ.` : "") },
+        emptyView: { title: "No recent projects", description: "Open a folder in Zed Stable first." + (skipped ? ` Skipped ${skipped} unsupported workspace${skipped === 1 ? "" : "s"}.` : "") },
       };
       return { text: items.map(item => `${item.label}: ${item.description}`).join("\n") || "No recent projects.", data: list };
     },
@@ -75,10 +75,10 @@ const TOOLS = [
     run: async (args) => {
       const { items } = await recent();
       const item = items.find(entry => entry.value === String(args?.id ?? ""));
-      if (!item) throw new Error("Dự án này không còn trong lịch sử của Zed.");
+      if (!item) throw new Error("This project is no longer in Zed's history.");
       await launch(item.targets, args?.newWindow === true);
       await closeSmartBar();
-      return { text: `Đã mở ${item.label} trong Zed.`, data: { opened: item.value } };
+      return { text: `Opened ${item.label} in Zed.`, data: { opened: item.value } };
     },
   },
 ];

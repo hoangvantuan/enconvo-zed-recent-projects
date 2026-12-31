@@ -19,9 +19,9 @@ test("never treat unknown remote as local", () => {
   assert.equal(project({ ...row, paths: "--help" }), null);
 });
 test("missing database and empty or stale selection", async () => {
-  await assert.rejects(recent("/nonexistent/zed-no-db"), /lịch sử/);
+  await assert.rejects(recent("/nonexistent/zed-no-db"), /No Zed history/);
   await assert.rejects(launch([]), /Finder/);
-  await assert.rejects(launch(["/nonexistent/zed-no-dir"]), /tồn tại/);
+  await assert.rejects(launch(["/nonexistent/zed-no-dir"]), /no longer exists/);
 });
 test("Smart Bar list rows open in Zed and keep SSH apart", () => {
   const local = listItem(project({ ...row, paths: "/tmp", paths_order: "0" }));

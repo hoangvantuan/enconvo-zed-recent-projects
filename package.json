@@ -1,19 +1,42 @@
 {
   "$schema": "https://enconvo.com/schemas/extension.json",
   "name": "zed-recent-projects",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Zed Recent Projects",
-  "description": "Search and reopen recent Zed workspaces on macOS.",
-  "author": "Zed Recent Projects contributors",
+  "description": "Search recent Zed workspaces, local and SSH, and reopen them from the Smart Bar. Unofficial; not affiliated with Zed Industries.",
+  "short_description": "Reopen recent Zed projects from the Smart Bar",
+  "author": "hoangvantuan",
   "icon": "icon.png",
   "license": "MIT",
+  "minAppVersion": "2.5.23",
   "type": "module",
   "categories": [
+    "Developer Tools",
     "Productivity"
+  ],
+  "keywords": [
+    "zed",
+    "editor",
+    "code",
+    "recent",
+    "projects",
+    "workspace",
+    "ssh",
+    "finder"
   ],
   "sync": [
     "mcp"
   ],
+  "mcpServers": {
+    "zed-recent-projects": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "cwd": "./"
+    }
+  },
   "commands": [
     {
       "name": "open",
@@ -74,9 +97,9 @@
   ],
   "scripts": {
     "test": "node --experimental-strip-types --test test/*.mjs",
-    "build": "enconvo plugin build",
-    "dev": "enconvo plugin build --dev",
-    "validate": "enconvo plugin validate",
+    "build": "PATH=\"$HOME/.config/enconvo/bin:$PATH\" enconvo plugin build",
+    "dev": "PATH=\"$HOME/.config/enconvo/bin:$PATH\" enconvo plugin build --dev",
+    "validate": "PATH=\"$HOME/.config/enconvo/bin:$PATH\" enconvo plugin validate",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

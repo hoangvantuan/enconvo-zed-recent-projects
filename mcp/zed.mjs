@@ -59,7 +59,7 @@ export function filterProjects(items, text) {
 
 /** @param {string} [file] @returns {Promise<{ items: Project[], skipped: number }>} */
 export async function recent(file = database()) {
-  if (!existsSync(file)) throw new Error("Chưa có lịch sử. Hãy mở một thư mục trong Zed Stable trước.");
+  if (!existsSync(file)) throw new Error("No Zed history yet. Open a folder in Zed Stable first.");
   try {
     const { stdout } = await run("/usr/bin/sqlite3", ["-init", "/dev/null", "-readonly", "-json", file, query],
       { timeout: 5000, maxBuffer: 16 * 1024 * 1024 });
@@ -68,7 +68,7 @@ export async function recent(file = database()) {
     const items = /** @type {Project[]} */ (rows.map(project).filter(item => item !== null));
     return { items, skipped: rows.length - items.length };
   } catch {
-    throw new Error("Không đọc được lịch sử. Kiểm tra quyền đọc và phiên bản Zed Stable rồi thử lại.");
+    throw new Error("Can't read Zed's history. Update Zed Stable, check that Enconvo can read its files, then try again.");
   }
 }
 
@@ -78,16 +78,16 @@ export async function recent(file = database()) {
  * @param {(file: string, args: string[], options: object) => Promise<unknown>} [execute]
  */
 export async function launch(targets, fresh = false, execute = run) {
-  if (!targets.length && !fresh) throw new Error("Hãy chọn tệp hoặc thư mục trong Finder trước.");
+  if (!targets.length && !fresh) throw new Error("Select a file or folder in Finder first.");
   if (targets.some(path => !(path.startsWith("ssh://") || (path.startsWith("/") && existsSync(path))))) {
-    throw new Error("Đường dẫn không còn tồn tại. Hãy mở lại thư mục từ Finder.");
+    throw new Error("This path no longer exists. Open the folder again from Finder.");
   }
   const cli = ["/Applications", join(homedir(), "Applications")]
     .map(folder => join(folder, "Zed.app/Contents/MacOS/cli")).find(path => existsSync(path));
-  if (!cli) throw new Error("Hãy cài Zed Stable vào Applications.");
+  if (!cli) throw new Error("Install Zed Stable in the Applications folder.");
   try {
     await execute(cli, [...(fresh ? ["-n"] : []), "--", ...targets], { timeout: 15000 });
   } catch {
-    throw new Error("Zed không nhận lệnh. Hãy mở Zed và kiểm tra đường dẫn hoặc kết nối SSH.");
+    throw new Error("Zed didn't respond. Open Zed and check the path or the SSH connection.");
   }
 }
