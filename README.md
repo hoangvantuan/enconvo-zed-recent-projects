@@ -2,6 +2,8 @@
 
 Search recent Zed workspaces by name, path, or SSH host. Reopen a project with its folders in the original order, open a Finder selection, or start a new window.
 
+Unofficial plugin, not affiliated with Zed Industries.
+
 ## Install
 
 Requires macOS, [Enconvo](https://enconvo.com) and [Zed Stable](https://zed.dev) in `/Applications` or `~/Applications`. The `release` branch is prebuilt. No npm install or local build is required.
@@ -47,10 +49,12 @@ npm run typecheck
 enconvo plugin validate --json
 ```
 
-`npm run build` builds and installs a development copy into the running Enconvo app.
+`npm run build` builds and installs a development copy into the running Enconvo app. It uses the CLI that comes with Enconvo when there is one: the `@enconvo/api` on npm is older, and its build doesn't fill the folder that publishing to the store packages. CI has no Enconvo app and uses the npm version.
 
-To publish, bump the package version on `main`. GitHub Actions tests and builds the plugin, then updates `release` only if the package changed. Run **Prebuilt plugin** manually on `main` to rebuild without a version bump.
+To release on GitHub, bump the package version on `main`. GitHub Actions tests and builds the plugin, then updates `release` only if the package changed. Run **Prebuilt plugin** manually on `main` to rebuild without a version bump.
+
+To release on the Enconvo store, check out that `main` commit, open the folder in **Plugins → Create plugin** and choose **Publish…**. Enconvo reviews every version.
 
 ## License
 
-MIT. Inspired by [Zed Recent Projects for Raycast](https://github.com/raycast/extensions/tree/4737bdda374d8272a31a286a1f56eef14779fef2/extensions/zed-recent-projects).
+[MIT](LICENSE). Inspired by [Zed Recent Projects for Raycast](https://github.com/raycast/extensions/tree/4737bdda374d8272a31a286a1f56eef14779fef2/extensions/zed-recent-projects).
